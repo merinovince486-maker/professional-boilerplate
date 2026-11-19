@@ -1,6 +1,7 @@
 // src/routes/userRoutes.ts
 import { Router } from 'express';
 import { UserController } from '../controllers/userController';
+import { authMiddleware } from '../middleware/auth';
 import { validate } from '../middleware/validate';
 import { 
     createUserSchema, 

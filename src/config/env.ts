@@ -40,4 +40,10 @@ export const config = {
         database: env.DB_DATABASE,
     },
     frontendUrl: env.FRONTEND_URL,
+
+    // Add JWT config
+    jwt: {
+        secret: env.JWT_SECRET,
+        expirsIn: env.JWT_EXPIRES_IN,
+    },
 };
