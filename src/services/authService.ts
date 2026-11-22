@@ -47,13 +47,22 @@ export class AuthService {
                 email: true,
                 name: true, 
                 password: true, 
-                isActive: true
+                isActive: true,
+                isVerified: true
             }
         });
 
         if (!user) {
             logger.warn('Login attempt with no-existent email', { email });
             throw new UnauthorizedError('Invalid email or password');
+        }
+
+        // Check if email is verified
+        if (!user.isVerified) {
+            logger.warn('Login attempt for unverified account', { email });
+            throw new UnauthorizedError(
+                'Please verify your email address before logging in Check your inbox for the verification link'
+            );
         }
 
         // 2. Check if user is active
@@ -151,7 +160,7 @@ export class AuthService {
             throw new UnauthorizedError('User not found');
         }
         
-        if (!user) {
+        if (!user.isActive) {
             throw new UnauthorizedError('Account is deactivated');
         }
 

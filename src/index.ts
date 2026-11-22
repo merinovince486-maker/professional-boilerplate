@@ -17,7 +17,7 @@ import { errorHandler, notFoundHandler } from
 // import routes
 import { userRoutes } from './routes/userRoutes';
 import { healthRoutes } from './routes/healthRoutes';
-import { authRoutes } from './routes/authRoutes'; // <- Add this
+import { authRoutes } from './routes/authRoutes'; 
 
 const app = express();
 
@@ -31,7 +31,7 @@ app.use(requestLoggingMiddleware);
 
 // Register routes
 app.use('/health', healthRoutes);
-app.use('/api/auth', authRoutes); // <- Add this
+app.use('/api/auth', authRoutes); 
 app.use('/api/users', userRoutes);
 
 app.use(notFoundHandler);

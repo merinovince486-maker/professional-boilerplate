@@ -8,14 +8,26 @@ const envSchema = Joi.object({
     NODE_ENV: Joi.string()
         .valid('development', 'production', 'test')
         .default('development'),
+
     PORT: Joi.number() .default(3000),
+    
+    // Databse configuration
     DB_HOST: Joi.string() .required(),
     DB_PORT: Joi.number() .default(3306),
     DB_USERNAME: Joi.string(). required(),
     DB_PASSWORD: Joi.string() .required(),
     DB_DATABASE: Joi.string() .required(),
     FRONTEND_URL:
+
  Joi.string() .uri() .default('http://localhost:4200'),
+
+ // Email configuration 
+    SMTP_HOST: Joi.string() .required(),
+    SMTP_PORT: Joi.number() .default(587),
+    SMTP_USER: Joi.string() .required(),
+    SMTP_PASS: Joi.string() .required(),
+    EMAIL_FROM: Joi.string() .email() .required(),
+
 }).unknown();
 
 const { value: env, error } = envSchema.prefs({
@@ -45,5 +57,14 @@ export const config = {
     jwt: {
         secret: env.JWT_SECRET,
         expirsIn: env.JWT_EXPIRES_IN,
+    },
+
+    // Email configuration
+    email: {
+        host: env.SMTP_HOST,
+        port: env.SMTP_PORT,
+        user: env.SMTP_USER,
+        pass: env.SMTP_PASS,
+        from: env.EMAIL_FROM,
     },
 };
