@@ -4,12 +4,13 @@ import { Request, Response, NextFunction } from
 import { AppError, ValidationError } from 
 '../utils/errors';
 import { logger } from '../utils/logger';
+import { config } from '../config/env';
 
 export const errorHandler = (
     err: Error,
     req: Request,
     res: Response,
-    next: NextFunction
+    _next: NextFunction
 ) => {
     let statusCode = 500;
     let errorCode = 'INTERNAL_ERROR';
@@ -28,7 +29,7 @@ export const errorHandler = (
         }
     }
     else if (err.name === 'QueryFailedError') {
-        statusCode = 400;
+        statusCode = 500;
         errorCode = 'DATABASE_ERROR';
         message = 'Database operation failed';
         logger.error('Database error:', err);
@@ -61,8 +62,8 @@ export const errorHandler = (
         error: {
             code: errorCode,
             message,
-            ...(details && { details }),
-            ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
+            ...(details !== undefined ? { details } : {}),
+            ...(config.isProd ? {} : { stack: err.stack }),
         },
     });
 };

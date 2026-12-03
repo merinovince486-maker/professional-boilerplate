@@ -13,6 +13,7 @@ import { requestLoggingMiddleware } from
 './middleware/requestLogger';
 import { errorHandler, notFoundHandler } from 
 './middleware/errorHandler'
+import compression from 'compression';
 
 // import routes
 import { userRoutes } from './routes/userRoutes';
@@ -25,9 +26,10 @@ app.set('trust proxy', 1);
 app.use(helmetMiddleware);
 app.use(corsMiddleware);
 app.use(express.json({ limit: '10kb' }));
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true, limit: '10kb', }));
 app.use('/api/', apiLimiter);
 app.use(requestLoggingMiddleware);
+app.use(compression()); // Compress all responses
 
 // Register routes
 app.use('/health', healthRoutes);

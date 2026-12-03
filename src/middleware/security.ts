@@ -4,6 +4,7 @@ import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import { config } from '../config/env';
 
+
 export const helmetMiddleware = helmet({
     contentSecurityPolicy: config.isProd ? undefined :
     false,
@@ -11,7 +12,10 @@ export const helmetMiddleware = helmet({
 });
 
 export const corsMiddleware = cors({
-    origin: config.frontendUrl,
+    // In production, only allow your frontend domain
+    origin: config.isProd
+     ? config.frontendUrl // e.g., 'https://your-app.vercel.app'
+     :['http://localhost:4200', 'http://localhost:3000'],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],

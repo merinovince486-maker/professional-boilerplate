@@ -35,11 +35,13 @@ export class EmailService {
            <html>
            <head>
                <style>
-                  body { font-family: Arial, sans-serif; 
+                  body { 
+                  font-family: Arial, sans-serif; 
                   line-height: 1.6; 
                   color: #333;
                   }
-                  .container { max-width: 600px;
+                  .container {
+                   max-width: 600px;
                   margin: 0 auto; 
                   padding: 20px 
                   }
@@ -63,7 +65,7 @@ export class EmailService {
             <div class"container">
                 <h2>Welcome to Our App!<h2>
                 <p>Thank you for registering. Please verify 
-                your email address by clicking th button below:</p>
+                your email address by clicking the button below:</p>
 
                 <a href="${verificationLink}"
                 classs="button">Verify Email Address</a>
@@ -99,7 +101,8 @@ export class EmailService {
            <html>
            <head>
               <style>
-                 body { font-family: Arial, sans-serif; 
+                 body { 
+                 font-family: Arial, sans-serif; 
                  line-height: 1.6;
                  color: #333;
                  }
@@ -121,9 +124,10 @@ export class EmailService {
                  background-color: #fff3cd;
                  border-left: 4px solid #ffc107;
                  padding: 10px;
-                 marigin: 20px 0;
+                 margin: 20px 0;
                  }
-                 .footer { margin-top: 30px;
+                 .footer { 
+                  margin-top: 30px;
                   font-size: 12px;
                   color: #666;
                   }
@@ -135,7 +139,7 @@ export class EmailService {
                    <p>We received a request to resert your 
                    password. Click the button below to create a new password:</p>
 
-                   <a href="${resetLink}" class"button"> Resert Password </a>
+                   <a href="${resetLink}" class="button"> Reset Password </a>
 
                    <p>Or copy and paste this link into your browser:</p>
 
@@ -193,7 +197,9 @@ export class EmailService {
             }
 
             return info;   
+
         } catch (error) {
+            
             logger.error('Failed to send email', {
                 to: options.to,
                 subject: options.subject,

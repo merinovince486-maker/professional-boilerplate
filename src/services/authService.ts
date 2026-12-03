@@ -86,7 +86,7 @@ export class AuthService {
         };
 
         const token = jwt.sign(tokenPayload, config.jwt.secret, {
-            expiresIn: config.jwt.expirsIn,
+            expiresIn: config.jwt.expiresIn,
         });
 
         logger.info('User logged in successfully', { userId: user.id, email });
