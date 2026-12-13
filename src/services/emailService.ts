@@ -1,4 +1,4 @@
-// src/service/emailService.ts
+// src/services/emailService.ts
 import nodemailer from 'nodemailer';
 import { config } from '../config/env';
 import { createLogger } from '../utils/logger';

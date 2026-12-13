@@ -2,6 +2,7 @@
 import { DataSource } from 'typeorm';
 import { config } from './env';
 import { User } from '../entities/User';
+import { Task } from '../entities/Task';
 import path from 'path';
 
 export const AppDataSource = new DataSource({
@@ -15,7 +16,7 @@ export const AppDataSource = new DataSource({
     // SSL for cloud databases
     ssl: config.db.ssl ? { rejectUnauthorized: false } : undefined,
 
-    entities: [User],
+    entities: [User, Task],
 
     // CRITICAL: Never use synchroize in production!
     synchronize: false,

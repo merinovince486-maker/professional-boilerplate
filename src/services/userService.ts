@@ -1,4 +1,4 @@
-// src/userService/userService.ts
+// src/services/userService.ts
 import { AppDataSource } from '../config/data-source';
 import { User } from '../entities/User';
 import { NotFoundError, ConflictError } from '../utils/errors';
@@ -94,6 +94,7 @@ export class UserService {
     const user = userRepository.create({
         ...data,
         password: hashedPassword,
+        isVerified: false,
     });
 
     const savedUser = await 

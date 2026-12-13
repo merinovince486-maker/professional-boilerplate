@@ -1,4 +1,4 @@
-// src/services/verifationService.ts
+// src/services/verificationService.ts
 import crypto from 'crypto';
 import bcrypt from 'bcrypt';
 import { AppDataSource } from '../config/data-source';
@@ -18,7 +18,7 @@ interface RegisterInput {
 }
 
 export class VerificationService {
-    // Register new user and send virification email
+    // Register new user and send verification email
 
     static async register(input: RegisterInput) {
        const { name, email, password, age } = input;

@@ -31,11 +31,17 @@ userRoutes.post(
     asyncHandler(UserController.create)
 );
 
+userRoutes.post(
+    '/', authMiddleware, 
+    validate(createUserSchema, 'body'), 
+    asyncHandler(UserController.create)
+);
+
 userRoutes.put(
     '/:id',
     validate(idParamSchema, 'params'),
     validate(updateUserSchema, 'body'),
-    asyncHandler(UserController.delete)
+    asyncHandler(UserController.update)
 );
 
 userRoutes.delete(

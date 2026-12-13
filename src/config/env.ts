@@ -11,10 +11,10 @@ const envSchema = Joi.object({
 
     PORT: Joi.number() .default(3000),
     
-    // Databse configuration
+    // Database configuration
     DB_HOST: Joi.string() .required(),
     DB_PORT: Joi.number() .default(3306),
-    DB_USERNAME: Joi.string(). required(),
+    DB_USERNAME: Joi.string() .required(),
     DB_PASSWORD: Joi.string() .required(),
     DB_DATABASE: Joi.string() .required(),
     DB_SSL: Joi.boolean() .default(false), // Enable SSL for cloud databases

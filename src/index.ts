@@ -12,8 +12,9 @@ import {
 import { requestLoggingMiddleware } from 
 './middleware/requestLogger';
 import { errorHandler, notFoundHandler } from 
-'./middleware/errorHandler'
+'./middleware/errorHandler';
 import compression from 'compression';
+import { taskRoutes } from './routes/taskRoutes';
 
 // import routes
 import { userRoutes } from './routes/userRoutes';
@@ -35,7 +36,7 @@ app.use(compression()); // Compress all responses
 app.use('/health', healthRoutes);
 app.use('/api/auth', authRoutes); 
 app.use('/api/users', userRoutes);
-
+app.use('/api/tasks', taskRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
